@@ -51,3 +51,24 @@ def test_brier_is_zero_for_a_perfect_forecast_and_quarter_for_a_coin():
     perfect = (days > 3).astype(float)
     assert sv.brier(days, ended, perfect, 3, g) == 0
     assert sv.brier(days, ended, np.full(4, 0.5), 3, g) == pytest.approx(0.25)
+
+
+def test_greenwood_band_by_hand():
+    days = np.array([1, 2, 2, 3, 4, 5.0])
+    ended = np.array([1, 1, 0, 1, 0, 1], bool)
+    c = sv.kaplan_meier(days, ended)
+    low, high = c.band(np.array([2.5]))
+    s = 4 / 6
+    var = 1 / (6 * 5) + 1 / (5 * 4)  # Greenwood's sum up to t = 2
+    spread = 1.96 * np.sqrt(var) / abs(np.log(s))
+    assert np.isclose(low[0], np.exp(-np.exp(np.log(-np.log(s)) + spread)))
+    assert np.isclose(high[0], np.exp(-np.exp(np.log(-np.log(s)) - spread)))
+    assert low[0] < s < high[0] and c.band(np.array([0.5]))[0][0] == 1.0
+
+
+def test_band_narrows_with_more_requests():
+    rng = np.random.default_rng(2)
+    small = sv.kaplan_meier(rng.exponential(3, 100), np.ones(100, bool))
+    large = sv.kaplan_meier(rng.exponential(3, 10_000), np.ones(10_000, bool))
+    width = [np.subtract(*c.band(np.array([3.0]))[::-1])[0] for c in (small, large)]
+    assert width[1] < width[0] / 5
