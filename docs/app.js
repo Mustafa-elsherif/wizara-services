@@ -137,7 +137,7 @@
 
   function equityBars() {
     const e = data.boroughs, top = 0.8;
-    $("equity-note").textContent = `chance still open after ${e.days} days; ${e.complaint_types} complaint types common in all five boroughs, ${pct(e.share_of_requests_covered)} of requests`;
+    $("equity-note").textContent = `chance still open after ${e.days} days; ${e.complaint_types} complaint types common in all five boroughs, ${pct(e.share_of_requests_covered)} of requests. For ${e.complaints_where_boroughs_differ} of them the boroughs' curves differ (log-rank, p < 0.01).`;
     $("equity").replaceChildren(...Object.entries(e.boroughs).map(([name, b]) => {
       const row = el("div", undefined, "bar"), tracks = el("div", undefined, "tracks");
       for (const [cls, v] of [["crude", b.open_after_crude], ["same", b.open_after_same_mix]]) {
