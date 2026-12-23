@@ -49,3 +49,15 @@ def test_the_real_report(db):
         "closed before opened": 2_047,
     }
     assert report["still_open"] == 50_799 and report["file_taken"] == "2013-10-31 03:00:20"
+
+
+def test_closed_by_week_shows_a_record_that_loses_old_closures():
+    rows = [row(i, "2013-10-07 09:00:00") for i in range(4)]  # first week: none closed
+    rows += [row(10 + i, "2013-10-21 09:00:00", "2013-10-22 09:00:00") for i in range(2)]
+    rows += [row(20, "2013-10-21 10:00:00")]
+    db = tiny(rows)
+    clean.build(db)
+    weeks = clean.closed_by_week(db, "DOT")
+    assert [w["week"] for w in weeks] == ["2013-10-07", "2013-10-21"]
+    assert [w["closed"] for w in weeks] == [0.0, round(2 / 3, 4)]
+    assert clean.closed_by_week(db, "HPD") == []
