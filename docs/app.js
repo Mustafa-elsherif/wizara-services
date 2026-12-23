@@ -27,7 +27,7 @@
   function span(days) {
     if (days === null || days === undefined) return "not reached";
     if (days < 1 / 24) return "under an hour";
-    if (days < 1) return Math.round(days * 24) + " hours";
+    if (days < 1) { const h = Math.round(days * 24); return h === 1 ? "an hour" : h + " hours"; }
     return (days < 10 ? days.toFixed(1) : Math.round(days)) + " days";
   }
   function tick(d) { return d === 0 ? "0" : d < 1 ? Math.round(d * 24) + "h" : d + "d"; }

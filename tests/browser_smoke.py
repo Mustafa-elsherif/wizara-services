@@ -41,6 +41,8 @@ def exercise(page, port, width, shot=None):
     page.wait_for_function("document.querySelector('#c-title').textContent.includes('DPR')")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     if shot:
+        page.select_option("#kind", "HEATING")
+        page.select_option("#borough", "BRONX")
         page.goto(f"http://127.0.0.1:{port}/#HPD", wait_until="networkidle")
         page.wait_for_timeout(900)
         page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
