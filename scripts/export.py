@@ -22,6 +22,11 @@ def curve(days, ended) -> list[float]:
     return [round(float(v), 4) for v in sv.kaplan_meier(days, ended).at(GRID)]
 
 
+def band(days, ended) -> list[list[float]]:
+    low, high = sv.kaplan_meier(days, ended).band(GRID)
+    return [[round(float(a), 4) for a in low], [round(float(b), 4) for b in high]]
+
+
 def main() -> dict:
     db = data.connect(data.fetch(ROOT / "data"))
     cleaning = clean.build(db)
@@ -31,7 +36,16 @@ def main() -> dict:
     for by, rows in (("agency", results["agencies"]), ("kind", results["complaint_types"])):
         for g in rows:
             m = r.text[by] == g["name"]
-            groups.setdefault(by, []).append({**g, "curve": curve(r.days[m], r.ended[m])})
+            closed = r.days[m][r.ended[m]]
+            naive = [round(float((closed > t).mean()), 4) for t in GRID]  # closed ones only
+            groups.setdefault(by, []).append(
+                {
+                    **g,
+                    "curve": curve(r.days[m], r.ended[m]),
+                    "band": band(r.days[m], r.ended[m]),
+                    "closed_only": naive,
+                }
+            )
     saved = np.load(ROOT / "data" / "test_forecasts.npz")
     index = {int(i): k for k, i in enumerate(r.id)}
     rows = np.array([index[int(i)] for i in saved["id"]])
@@ -66,6 +80,7 @@ def main() -> dict:
         "estimates": estimates,
         "flow": [{"day": str(d), "made": int(a), "closed": int(b)} for d, a, b in flow],
         "due_dates": results["due_dates"],
+        "boroughs": results["boroughs"],
         "test": results["test"],
         "split": results["split"],
     }
