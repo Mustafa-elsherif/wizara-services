@@ -72,3 +72,24 @@ def test_band_narrows_with_more_requests():
     large = sv.kaplan_meier(rng.exponential(3, 10_000), np.ones(10_000, bool))
     width = [np.subtract(*c.band(np.array([3.0]))[::-1])[0] for c in (small, large)]
     assert width[1] < width[0] / 5
+
+
+def test_logrank_matches_scipy_for_two_groups():
+    from scipy import stats
+
+    rng = np.random.default_rng(5)
+    a, b = np.round(rng.exponential(1, 300), 1), np.round(rng.exponential(1.3, 300), 1)
+    ea, eb = rng.random(300) < 0.8, rng.random(300) < 0.7
+    ref = stats.logrank(
+        stats.CensoredData.right_censored(a, ~ea), stats.CensoredData.right_censored(b, ~eb)
+    )
+    out = sv.logrank(np.r_[a, b], np.r_[ea, eb], np.r_[np.zeros(300), np.ones(300)])
+    assert out["chi2"] == pytest.approx(ref.statistic**2, rel=1e-3)
+    assert out["p"] == pytest.approx(ref.pvalue, rel=1e-3) and out["df"] == 1
+
+
+def test_logrank_sees_a_slower_group_among_five():
+    rng = np.random.default_rng(6)
+    groups = np.repeat(np.arange(5), 400)
+    days = rng.exponential(np.where(groups == 4, 2.0, 1.0))
+    assert sv.logrank(days, np.ones(2000, bool), groups)["p"] < 1e-6
