@@ -30,7 +30,9 @@ def summary(rows: list[tuple]) -> dict:
         "closed": round(float(ended.mean()), 3),
         "typical_days_closed_only": round(sv.naive_median(days, ended), 2),
         "typical_days_counting_open": None if np.isinf(median) else round(median, 2),
-        "still_open_after": {f"{t} days": round(float(km.at(t)), 3) for t in HORIZONS},
+        "still_open_after": {
+            (f"{t} day" if t == 1 else f"{t} days"): round(float(km.at(t)), 3) for t in HORIZONS
+        },
     }
 
 
@@ -54,11 +56,9 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
             print(json.dumps(report, indent=2), file=out)
             return 0
         if args.action == "agencies":
-            names = [
-                a
-                for (a,) in db.execute("""SELECT agency FROM requests GROUP BY 1
-                                                 HAVING count(*) >= 100 ORDER BY count(*) DESC""").fetchall()
-            ]
+            busy = """SELECT agency FROM requests GROUP BY 1
+                      HAVING count(*) >= 100 ORDER BY count(*) DESC"""
+            names = [a for (a,) in db.execute(busy).fetchall()]
             print(
                 f"{'agency':<8} {'requests':>8} {'closed only':>12} {'counting open':>14} "
                 f"{'open after 7 d':>15}",
