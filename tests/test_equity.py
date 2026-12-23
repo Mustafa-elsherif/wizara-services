@@ -34,3 +34,9 @@ def test_mix_explains_the_crude_gap():
     assert b["BRONX"]["open_after_crude"] > b["QUEENS"]["open_after_crude"] + 0.15
     same = [v["open_after_same_mix"] for v in b.values()]
     assert max(same) - min(same) < 0.04
+
+
+def test_log_rank_finds_no_difference_when_service_is_equal():
+    out = equity.standardized(city(seed=3))
+    assert len(out["log_rank_by_complaint"]) == 2
+    assert out["complaints_where_boroughs_differ"] == 0
