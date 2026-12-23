@@ -17,7 +17,7 @@ def test_every_request_is_read(db):
         "SELECT count(*), min(created), max(created) FROM raw"
     ).fetchone()
     assert rows == data.ROWS
-    assert str(first) == "2013-10-04 13:00:00" and str(last) == "2013-10-31 02:08:41"
+    assert str(first) == "2013-10-04 00:00:10" and str(last) == "2013-10-31 02:08:41"
 
 
 def test_the_database_reads_nothing_else(db):
