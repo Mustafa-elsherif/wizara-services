@@ -1,0 +1,18 @@
+name: A wait or a forecast looks wrong
+description: An agency, complaint or borough whose numbers do not match what you expected
+labels: [results]
+body:
+  - type: input
+    id: where
+    attributes: { label: Agency, complaint type and borough }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What looks wrong, and why you expected something else }
+    validations: { required: true }
+  - type: textarea
+    id: run
+    attributes:
+      label: Command and output
+      description: For example the output of `wizara wait HEATING --borough BRONX`
+      render: shell
