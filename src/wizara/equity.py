@@ -33,6 +33,15 @@ def standardized(r: Requests, t: float = 3.0, least: int = 30) -> dict:
         "share_of_requests_covered": round(float(covered.sum() / in_city.sum()), 4),
         "boroughs": {},
     }
+    differ = []
+    for k in kinds:
+        m = covered & (r.text["kind"] == k)
+        test = sv.logrank(r.days[m], r.ended[m], r.text["borough"][m])
+        differ.append(
+            {"complaint": str(k), "requests": int(m.sum()), "chi2": test["chi2"], "p": test["p"]}
+        )
+    out["log_rank_by_complaint"] = sorted(differ, key=lambda d: -d["chi2"])
+    out["complaints_where_boroughs_differ"] = int(sum(d["p"] < 0.01 for d in differ))
     for b in BOROUGHS:
         here = r.text["borough"] == b
         crude = sv.kaplan_meier(r.days[here], r.ended[here]).at(t)

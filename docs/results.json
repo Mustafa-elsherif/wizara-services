@@ -583,7 +583,160 @@
         "open_after_crude": 0.5111,
         "open_after_same_mix": 0.5304
       }
-    }
+    },
+    "log_rank_by_complaint": [
+      {
+        "complaint": "Overgrown Tree/Branches",
+        "requests": 1083,
+        "chi2": 1007.66,
+        "p": 7.80887876806035e-217
+      },
+      {
+        "complaint": "Traffic Signal Condition",
+        "requests": 3135,
+        "chi2": 842.291,
+        "p": 5.299687292461611e-181
+      },
+      {
+        "complaint": "Noise",
+        "requests": 3316,
+        "chi2": 534.852,
+        "p": 1.937081884529647e-114
+      },
+      {
+        "complaint": "HEATING",
+        "requests": 14200,
+        "chi2": 468.104,
+        "p": 5.292343337042441e-100
+      },
+      {
+        "complaint": "Street Light Condition",
+        "requests": 5328,
+        "chi2": 203.742,
+        "p": 5.8930097572997925e-43
+      },
+      {
+        "complaint": "Water System",
+        "requests": 2634,
+        "chi2": 165.767,
+        "p": 8.46797342700555e-35
+      },
+      {
+        "complaint": "Dirty Conditions",
+        "requests": 2650,
+        "chi2": 139.223,
+        "p": 4.1402526190319687e-29
+      },
+      {
+        "complaint": "GENERAL CONSTRUCTION",
+        "requests": 7471,
+        "chi2": 115.244,
+        "p": 5.5340363538143615e-24
+      },
+      {
+        "complaint": "Street Condition",
+        "requests": 3414,
+        "chi2": 110.828,
+        "p": 4.847088504019487e-23
+      },
+      {
+        "complaint": "ELECTRIC",
+        "requests": 2350,
+        "chi2": 79.632,
+        "p": 2.08433536479461e-16
+      },
+      {
+        "complaint": "NONCONST",
+        "requests": 3998,
+        "chi2": 79.48,
+        "p": 2.2443496500931327e-16
+      },
+      {
+        "complaint": "PAINT - PLASTER",
+        "requests": 5149,
+        "chi2": 53.237,
+        "p": 7.603874251628506e-11
+      },
+      {
+        "complaint": "Damaged Tree",
+        "requests": 1180,
+        "chi2": 52.662,
+        "p": 1.002649034963243e-10
+      },
+      {
+        "complaint": "PLUMBING",
+        "requests": 5373,
+        "chi2": 52.567,
+        "p": 1.0499621543851505e-10
+      },
+      {
+        "complaint": "Noise - Commercial",
+        "requests": 2578,
+        "chi2": 41.173,
+        "p": 2.4754223423782696e-08
+      },
+      {
+        "complaint": "Sanitation Condition",
+        "requests": 1821,
+        "chi2": 35.616,
+        "p": 3.4701556994071306e-07
+      },
+      {
+        "complaint": "Missed Collection (All Materials)",
+        "requests": 973,
+        "chi2": 33.42,
+        "p": 9.79631855446049e-07
+      },
+      {
+        "complaint": "Rodent",
+        "requests": 1361,
+        "chi2": 31.885,
+        "p": 2.019640860577648e-06
+      },
+      {
+        "complaint": "Building/Use",
+        "requests": 942,
+        "chi2": 26.859,
+        "p": 2.1224204047980873e-05
+      },
+      {
+        "complaint": "Noise - Street/Sidewalk",
+        "requests": 1927,
+        "chi2": 26.497,
+        "p": 2.512029687923086e-05
+      },
+      {
+        "complaint": "General Construction/Plumbing",
+        "requests": 738,
+        "chi2": 24.906,
+        "p": 5.253585926691111e-05
+      },
+      {
+        "complaint": "Illegal Parking",
+        "requests": 3343,
+        "chi2": 14.658,
+        "p": 0.005466211341150087
+      },
+      {
+        "complaint": "Blocked Driveway",
+        "requests": 4590,
+        "chi2": 10.889,
+        "p": 0.027840116902334486
+      },
+      {
+        "complaint": "Sewer",
+        "requests": 1623,
+        "chi2": 3.573,
+        "p": 0.4668434664829201
+      },
+      {
+        "complaint": "Consumer Complaint",
+        "requests": 1190,
+        "chi2": 2.736,
+        "p": 0.6028528912452742
+      }
+    ],
+    "complaints_where_boroughs_differ": 22
   },
   "due_dates": {
     "requests_with_a_passed_due_date": 26170,
