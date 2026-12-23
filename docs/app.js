@@ -125,12 +125,15 @@
 
   function quality() {
     const c = data.cleaning;
+    const hw = c.housing_closed_by_week;
+    const day = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
     const items = [
       ["Closed before opened", num.format(c.flags["closed before opened"]), "cannot be timed, set aside; three were closed in 1900"],
       ["Closed the second they opened", num.format(c.flags["closed instantly"]), "kept as instant closures, mostly street lights"],
       ["A date but no time", num.format(c.date_without_time), "every housing request and half the health ones, known only to the day"],
       ["Still open", num.format(c.still_open), "counted as waits of at least their age, not left out"],
-      ["Housing closures", "4 days at most", "no housing request was recorded closed more than 4 days after opening, while 72% of those a week old were open: slow work, or closures not yet entered"],
+      ["Housing closures", "4 days at most", "no housing request was recorded closed more than 4 days after opening, while 72% of those a week old were open"],
+      ["Housing record", `${pct(hw[1].closed)} → ${pct(hw[3].closed)}`, `share closed of housing requests made the week of ${day(hw[1].week)} against the week of ${day(hw[3].week)}: older requests should be closed more often, not less, so the file is missing housing closures and their waits here are too long`],
     ];
     $("quality").replaceChildren(...items.map(([a, b, s]) => { const li = el("li"); li.append(el("span", a), el("b", b), el("small", s)); return li; }));
   }
