@@ -12,14 +12,18 @@ import pathlib
 import sys
 
 TOLERANCE = 0.01  # relative
-EXACT = {"requests", "usable", "closed", "still_open", "date_without_time", "train", "test", "train_closed_by_split", "test_closed", "requests_with_a_passed_due_date"}  # counts of data
-    "lines",
-    "customers",
-    "products",
-    "invoices",
-    "training_rows",
-    "training_cutoffs",
-}  # counts of data
+EXACT = {  # counts of data, which no model changes
+    "requests",
+    "usable",
+    "closed",
+    "still_open",
+    "date_without_time",
+    "train",
+    "test",
+    "train_closed_by_split",
+    "test_closed",
+    "requests_with_a_passed_due_date",
+}
 ALLOWANCE: dict[str, float] = {}
 
 
