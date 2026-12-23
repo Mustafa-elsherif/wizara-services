@@ -553,6 +553,38 @@
       }
     }
   ],
+  "boroughs": {
+    "days": 3.0,
+    "complaint_types": 25,
+    "share_of_requests_covered": 0.8079,
+    "boroughs": {
+      "BRONX": {
+        "requests": 18894,
+        "open_after_crude": 0.6296,
+        "open_after_same_mix": 0.5404
+      },
+      "BROOKLYN": {
+        "requests": 32510,
+        "open_after_crude": 0.5504,
+        "open_after_same_mix": 0.5371
+      },
+      "MANHATTAN": {
+        "requests": 23930,
+        "open_after_crude": 0.5732,
+        "open_after_same_mix": 0.5732
+      },
+      "QUEENS": {
+        "requests": 21869,
+        "open_after_crude": 0.4757,
+        "open_after_same_mix": 0.575
+      },
+      "STATEN ISLAND": {
+        "requests": 4747,
+        "open_after_crude": 0.5111,
+        "open_after_same_mix": 0.5304
+      }
+    }
+  },
   "due_dates": {
     "requests_with_a_passed_due_date": 26170,
     "closed_by_due_date": 0.8559,

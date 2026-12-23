@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from wizara import clean, data
+from wizara import clean, data, equity
 from wizara import features as f
 from wizara import model as M
 from wizara import survival as sv
@@ -117,6 +117,7 @@ def main() -> dict:
         },
         "agencies": describe(r, "agency", 14),
         "complaint_types": describe(r, "kind", 30),
+        "boroughs": equity.standardized(r),
         "due_dates": {
             "requests_with_a_passed_due_date": int(passed.sum()),
             "closed_by_due_date": round(float(on_time[passed].mean()), 4),
