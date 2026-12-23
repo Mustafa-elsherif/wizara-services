@@ -9,7 +9,34 @@
     "usable": 109022,
     "closed": 58223,
     "still_open": 50799,
-    "date_without_time": 40517
+    "date_without_time": 40517,
+    "housing_closed_by_week": [
+      {
+        "week": "2013-09-30",
+        "requests": 864,
+        "closed": 0.272
+      },
+      {
+        "week": "2013-10-07",
+        "requests": 7729,
+        "closed": 0.1294
+      },
+      {
+        "week": "2013-10-14",
+        "requests": 7943,
+        "closed": 0.2862
+      },
+      {
+        "week": "2013-10-21",
+        "requests": 16094,
+        "closed": 0.3575
+      },
+      {
+        "week": "2013-10-28",
+        "requests": 6437,
+        "closed": 0.0802
+      }
+    ]
   },
   "overall": {
     "requests": 109022,

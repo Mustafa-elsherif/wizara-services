@@ -30,6 +30,7 @@ def band(days, ended) -> list[list[float]]:
 def main() -> dict:
     db = data.connect(data.fetch(ROOT / "data"))
     cleaning = clean.build(db)
+    cleaning["housing_closed_by_week"] = clean.closed_by_week(db, "HPD")
     results = json.loads((ROOT / "docs" / "results.json").read_text(encoding="utf-8"))
     r = f.load(db)
     groups = {}

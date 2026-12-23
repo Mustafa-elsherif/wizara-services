@@ -56,6 +56,7 @@ def boot_c(days, ended, risk, rounds=100, seed=4):
 def main() -> dict:
     db = data.connect(data.fetch(ROOT / "data"))
     cleaning = clean.build(db)
+    cleaning["housing_closed_by_week"] = clean.closed_by_week(db, "HPD")
     r = f.load(db)
     whole = sv.kaplan_meier(r.days, r.ended)
     train = r.where(r.created < SPLIT).watched_until(SPLIT)
