@@ -66,6 +66,8 @@
     });
     data.grid.forEach((d, i) => { if (w > 560 || i % 2 === 0) svg("text", { x: X(i), y: h - 6, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle" }, box).textContent = tick(d); });
     const line = (values, cls) => svg("polyline", { class: cls, points: values.map((v, i) => `${X(i)},${Y(v)}`).join(" ") }, box);
+    const up = a.band[1].map((v, i) => `${X(i)},${Y(v)}`), down = a.band[0].map((v, i) => `${X(i)},${Y(v)}`).reverse();
+    svg("polygon", { class: "ci", points: up.concat(down).join(" ") }, box);
     line(data.overall.curve, "l3");
     line(a.closed_only, "raw");
     line(a.curve, "l1");
@@ -133,6 +135,22 @@
     $("quality").replaceChildren(...items.map(([a, b, s]) => { const li = el("li"); li.append(el("span", a), el("b", b), el("small", s)); return li; }));
   }
 
+  function equityBars() {
+    const e = data.boroughs, top = 0.8;
+    $("equity-note").textContent = `chance still open after ${e.days} days; ${e.complaint_types} complaint types common in all five boroughs, ${pct(e.share_of_requests_covered)} of requests`;
+    $("equity").replaceChildren(...Object.entries(e.boroughs).map(([name, b]) => {
+      const row = el("div", undefined, "bar"), tracks = el("div", undefined, "tracks");
+      for (const [cls, v] of [["crude", b.open_after_crude], ["same", b.open_after_same_mix]]) {
+        const t = el("span", undefined, "track " + cls), fill = el("b");
+        fill.style.width = (100 * v / top).toFixed(1) + "%";
+        t.append(fill);
+        tracks.append(t);
+      }
+      row.append(el("span", name[0] + name.slice(1).toLowerCase()), tracks, el("span", `${pct(b.open_after_crude)} → ${pct(b.open_after_same_mix)}`));
+      return row;
+    }));
+  }
+
   function model() {
     const f = data.test.forecasters;
     $("model-rows").replaceChildren(...Object.entries(f).map(([name, s]) => {
@@ -165,7 +183,7 @@
     if (!r.ok) throw new Error("data.json");
     data = await r.json();
     fromAddress();
-    tiles(); agencyTable(); quality(); fillKinds(); estimate(); model(); flow(); show();
+    tiles(); agencyTable(); quality(); fillKinds(); estimate(); equityBars(); model(); flow(); show();
     $("kind").addEventListener("change", () => { fillBoroughs(); estimate(); });
     $("borough").addEventListener("change", estimate);
     window.addEventListener("hashchange", () => { fromAddress(); show(); });

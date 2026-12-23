@@ -44,6 +44,16 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:44px}
 .estimate-panel{grid-column:span 4}
 .agency-panel{grid-column:1/-1}
 .flow-panel{grid-column:span 6}
+.equity-panel{grid-column:1/-1}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:9em 1fr 7.5em;gap:12px;align-items:center;font-size:14px}
+.bar .tracks{display:grid;gap:4px}
+.bar .track{height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar .track b{display:block;height:100%;border-radius:999px}
+.bar .crude b{background:var(--warn)}
+.bar .same b{background:var(--accent)}
+.bar span:last-child{text-align:end;font-variant-numeric:tabular-nums;color:var(--soft)}
+.chart .ci{fill:rgba(255,209,102,.18);stroke:none}
 .quality-panel{grid-column:span 6}
 .model-panel{grid-column:1/-1}
 .pick-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -98,6 +108,7 @@ tr.head td{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spac
  .rail{flex-direction:row;justify-content:center;position:static}
  .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
  .curve-panel,.estimate-panel,.agency-panel,.flow-panel,.quality-panel,.model-panel{grid-column:1/-1}
+ .bar{grid-template-columns:6.5em 1fr 6em}
  .split2{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){

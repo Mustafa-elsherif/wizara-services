@@ -35,6 +35,8 @@ def exercise(page, port, width, shot=None):
     assert page.locator("#calib circle").count() == 10
     assert page.locator("#flow polyline").count() == 2
     assert page.locator("#quality li").count() == 5
+    assert page.locator("#equity .bar").count() == 5
+    assert page.locator("#curve polygon.ci").count() == 1
     page.goto(f"http://127.0.0.1:{port}/#DPR", wait_until="networkidle")
     page.wait_for_function("document.querySelector('#c-title').textContent.includes('DPR')")
     assert page.evaluate("document.documentElement.scrollWidth") <= width

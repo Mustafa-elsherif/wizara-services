@@ -39,7 +39,7 @@
       <div class="panel-head"><h2 id="c-title">Chance a request is still open</h2><p class="note">Kaplan-Meier, every request counted for as long as it was watched</p></div>
       <div class="pick-row" id="agencies" role="group" aria-label="Agency"></div>
       <svg id="curve" class="chart" role="img" aria-label="Chance still open by days waited"></svg>
-      <p class="legend"><span class="k l1"></span>Counting open requests <span class="k raw"></span>Closed requests only <span class="k l3"></span>All agencies</p>
+      <p class="legend"><span class="k l1"></span>Counting open requests, with its 95% interval <span class="k raw"></span>Closed requests only <span class="k l3"></span>All agencies</p>
     </section>
 
     <section id="estimate" class="glass panel estimate-panel" aria-live="polite">
@@ -58,6 +58,12 @@
         <tbody id="agency-rows"></tbody>
       </table></div>
       <p class="note">A typical wait is the median. "Not reached" means more than half were still open at the end of the month.</p>
+    </section>
+
+    <section class="glass panel equity-panel">
+      <div class="panel-head"><h2>Do some boroughs wait longer?</h2><p class="note" id="equity-note"></p></div>
+      <div id="equity" class="bars"></div>
+      <p class="legend"><span class="k raw"></span>As they are <span class="k l1"></span>On the city's mix of complaints</p>
     </section>
 
     <section class="glass panel flow-panel">
