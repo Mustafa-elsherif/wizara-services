@@ -57,3 +57,18 @@ def timed(db: duckdb.DuckDBPyConnection, where: str = "TRUE", params=()) -> list
                           WHERE flag <> 'closed before opened' AND ({where})""",  # noqa: S608
         list(params),
     ).fetchall()
+
+
+def closed_by_week(db: duckdb.DuckDBPyConnection, agency: str) -> list[dict]:
+    """Share of one agency's requests closed in the file, by the week they were made.
+
+    Older requests have had longer to close, so in an honest record this share can only
+    fall from the first week to the last. When it rises instead, closures of older
+    requests are missing from the file, and its waits for that agency are too long."""
+    rows = db.execute(
+        """SELECT date_trunc('week', created)::DATE AS week, count(*), avg(ended::INT)
+           FROM requests WHERE flag <> 'closed before opened' AND agency = ?
+           GROUP BY 1 ORDER BY 1""",
+        [agency],
+    ).fetchall()
+    return [{"week": str(w), "requests": n, "closed": round(s, 4)} for w, n, s in rows]
