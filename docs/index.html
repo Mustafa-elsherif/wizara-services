@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wizara honest waiting times</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<main class="stage">
+  <nav class="rail glass" aria-label="Sections">
+    <a href="#overview" class="on" aria-label="Overview"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/></svg></a>
+    <a href="#curves" aria-label="Waiting curves"><svg viewBox="0 0 24 24"><path d="M3 4c4 0 5 9 9 11s6 2 9 2"/><path d="M3 20h18"/></svg></a>
+    <a href="#estimate" aria-label="Estimate"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg></a>
+    <a href="#model" aria-label="Accuracy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></a>
+    <a href="https://github.com/Mustafa-elsherif/wizara-services" aria-label="Source code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+  </nav>
+
+  <div class="board">
+    <header class="top glass" id="overview">
+      <div>
+        <h1>Wizara <span lang="ar">وزارة</span></h1>
+        <p>How long New York's city services took to close 311 requests in October 2013, counting the requests that were still open, and what a new request should expect.</p>
+      </div>
+    </header>
+
+    <section class="figures" aria-label="Key figures">
+      <article class="glass tile"><h2>Requests</h2><p class="big" id="t-requests">–</p><p class="note" id="t-requests-note"></p></article>
+      <article class="glass tile"><h2>Still open when counted</h2><p class="big" id="t-open">–</p><p class="note" id="t-open-note"></p></article>
+      <article class="glass tile"><h2>Typical wait, counting open ones</h2><p class="big" id="t-median">–</p><p class="note" id="t-median-note"></p></article>
+      <article class="glass tile"><h2>Closed by the due date</h2><p class="big" id="t-due">–</p><p class="note" id="t-due-note"></p></article>
+    </section>
+
+    <section id="curves" class="glass panel curve-panel">
+      <div class="panel-head"><h2 id="c-title">Chance a request is still open</h2><p class="note">Kaplan-Meier, every request counted for as long as it was watched</p></div>
+      <div class="pick-row" id="agencies" role="group" aria-label="Agency"></div>
+      <svg id="curve" class="chart" role="img" aria-label="Chance still open by days waited"></svg>
+      <p class="legend"><span class="k l1"></span>Counting open requests <span class="k raw"></span>Closed requests only <span class="k l3"></span>All agencies</p>
+    </section>
+
+    <section id="estimate" class="glass panel estimate-panel" aria-live="polite">
+      <h2>A new request: what to expect</h2>
+      <label class="field"><span>Complaint</span><select id="kind"></select></label>
+      <label class="field"><span>Borough</span><select id="borough"></select></label>
+      <p class="answer" id="answer"></p>
+      <svg id="estimate-chart" class="chart small" role="img" aria-label="Forecast chance still open"></svg>
+      <p class="note" id="estimate-note"></p>
+    </section>
+
+    <section class="glass panel agency-panel">
+      <h2>Agencies, measured both ways</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Agency</th><th scope="col">Requests</th><th scope="col">Closed</th><th scope="col">Typical wait, closed only</th><th scope="col">Typical wait, counting open</th><th scope="col">Still open after a week</th><th scope="col">Closed by due date</th></tr></thead>
+        <tbody id="agency-rows"></tbody>
+      </table></div>
+      <p class="note">A typical wait is the median. "Not reached" means more than half were still open at the end of the month.</p>
+    </section>
+
+    <section class="glass panel flow-panel">
+      <div class="panel-head"><h2>Requests made and closed each day</h2><p class="note">October 2013</p></div>
+      <svg id="flow" class="chart" role="img" aria-label="Requests made and closed per day"></svg>
+      <p class="legend"><span class="k l1"></span>Made <span class="k l2"></span>Closed</p>
+    </section>
+
+    <section class="glass panel quality-panel">
+      <h2>What the record gets wrong</h2>
+      <ul id="quality" class="quality"></ul>
+    </section>
+
+    <section id="model" class="glass panel model-panel">
+      <div class="split2">
+        <div>
+          <h2>Can you trust the forecast?</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Forecast</th><th scope="col">C-index</th><th scope="col">Brier 1 d</th><th scope="col">3 d</th><th scope="col">7 d</th></tr></thead>
+            <tbody id="model-rows"></tbody>
+          </table></div>
+          <p class="note" id="model-note"></p>
+        </div>
+        <div>
+          <h2>Forecast against what happened, 3 days</h2>
+          <svg id="calib" class="chart" role="img" aria-label="Calibration at three days"></svg>
+          <p class="note">Test requests in ten groups by forecast chance of still being open after three days; dots on the line would be perfect.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
