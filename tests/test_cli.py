@@ -38,3 +38,21 @@ def test_wait_for_one_complaint_and_borough():
 def test_unknown_complaints_fail_cleanly(capsys):
     assert run("wait", "dragons")[0] == 1
     assert "no requests match" in capsys.readouterr().err
+
+
+def test_boroughs_compare_one_complaint_with_the_log_rank_test():
+    code, text = run("boroughs", "noise")
+    out = json.loads(text)
+    assert code == 0 and set(out["boroughs"]) == {
+        "BRONX",
+        "BROOKLYN",
+        "MANHATTAN",
+        "QUEENS",
+        "STATEN ISLAND",
+    }
+    assert out["log_rank"]["df"] == 4 and out["log_rank"]["p"] < 1e-10
+
+
+def test_boroughs_for_an_unknown_complaint_fail_cleanly(capsys):
+    assert run("boroughs", "Dragons")[0] == 1
+    assert "no requests match" in capsys.readouterr().err
