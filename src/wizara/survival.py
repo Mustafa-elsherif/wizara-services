@@ -140,3 +140,32 @@ def brier(
 def censoring_curve(days: np.ndarray, ended: np.ndarray) -> Curve:
     """Kaplan-Meier of the censoring times: the chance a request was still being watched."""
     return kaplan_meier(days, ~np.asarray(ended, bool))
+
+
+def logrank(days: np.ndarray, ended: np.ndarray, groups: np.ndarray) -> dict:
+    """The k-sample log-rank test (Mantel, 1966): do the groups' waiting curves differ by
+    more than chance would explain? Returns the chi-square statistic, its degrees of
+    freedom and the p-value."""
+    from scipy.stats import chi2
+
+    days = np.asarray(days, float)
+    ended = np.asarray(ended, bool)
+    labels, g = np.unique(np.asarray(groups), return_inverse=True)
+    k = len(labels)
+    times = np.unique(days[ended])
+    observed = np.zeros(k)
+    expected = np.zeros(k)
+    cov = np.zeros((k, k))
+    for t in times:
+        risk_mask = days >= t
+        n_g = np.bincount(g[risk_mask], minlength=k).astype(float)
+        d_g = np.bincount(g[ended & (days == t)], minlength=k).astype(float)
+        n, d = n_g.sum(), d_g.sum()
+        observed += d_g
+        expected += d * n_g / n
+        if n > 1:
+            share = n_g / n
+            cov += d * (n - d) / (n - 1) * (np.diag(share) - np.outer(share, share))
+    diff = (observed - expected)[:-1]
+    stat = float(diff @ np.linalg.pinv(cov[:-1, :-1]) @ diff)
+    return {"chi2": round(stat, 3), "df": k - 1, "p": float(chi2.sf(stat, k - 1))}
