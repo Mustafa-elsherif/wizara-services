@@ -32,6 +32,24 @@ class Curve:
         below = np.flatnonzero(self.still_open <= 0.5)
         return float(self.times[below[0]]) if len(below) else float("inf")
 
+    def band(self, t, z: float = 1.96) -> tuple[np.ndarray, np.ndarray]:
+        """A 95% interval for the curve at t: Greenwood's variance on the log-minus-log
+        scale, which keeps the interval between 0 and 1."""
+        t = np.asarray(t, float)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            steps = self.ended / (self.at_risk * (self.at_risk - self.ended))
+        greenwood = np.cumsum(np.where(np.isfinite(steps), steps, 0.0))
+        i = np.searchsorted(self.times, t, side="right") - 1
+        s = self.at(t)
+        var = np.where(i >= 0, greenwood[np.maximum(i, 0)] if len(self.times) else 0.0, 0.0)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            log_s = np.log(s)
+            spread = z * np.sqrt(var) / np.abs(log_s)
+            low = np.exp(-np.exp(np.log(-log_s) + spread))
+            high = np.exp(-np.exp(np.log(-log_s) - spread))
+        whole = (s >= 1) | (s <= 0) | ~np.isfinite(spread)
+        return np.where(whole, s, low), np.where(whole, s, high)
+
     def quantile(self, q: float) -> float:
         below = np.flatnonzero(self.still_open <= 1 - q)
         return float(self.times[below[0]]) if len(below) else float("inf")
