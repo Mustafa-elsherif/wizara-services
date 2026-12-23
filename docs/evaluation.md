@@ -43,7 +43,7 @@ The trees rank requests better than any curve and their Brier scores are lowest 
 
 ## What does not work
 
-- **The trees forecast too many open requests.** On average they say 50% of test requests will still be open after 7 days; 42% were. The middle of the calibration plot is off by up to 17 points (forecast 56%, observed 39%). Requests made in the second half of October closed faster than those of the first half, which is all the model saw; the lost housing closures below may also play a part. Every forecaster shares this bias; the complaint-type curves are off by less (47% forecast).
+- **The trees forecast too many open requests.** On average they say 50% of test requests will still be open after 7 days; 42% were. The middle of the calibration plot is off by up to 17 points (forecast 56%, observed 39%). Requests made in the second half of October closed faster than those of the first half, which is all the model saw: on the full record, 46% of 4–16 October requests were open after a week, against 42% of 17–23 October ones; the lost housing closures below may also play a part. Every forecaster shares this bias; the complaint-type curves are off by less (47% forecast).
 - **Housing is measured on a flawed record.** The file loses closures of older housing requests (see [DATA.md](DATA.md)). Both training and test labels come from the same record, so the scores above measure how well Wizara forecasts the record, and for housing the record overstates waits.
 - **Weather, holidays and staffing are not in the data**, and the test week is one week of one month. These numbers say nothing about other seasons.
 
