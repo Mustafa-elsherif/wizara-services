@@ -1,4 +1,4 @@
-"""wizara fetch | check | agencies | wait COMPLAINT [--borough B]."""
+"""wizara fetch | check | agencies | wait COMPLAINT [--borough B] | boroughs COMPLAINT."""
 
 from __future__ import annotations
 
@@ -36,6 +36,32 @@ def summary(rows: list[tuple]) -> dict:
     }
 
 
+def boroughs(db, complaint: str, out) -> int:
+    """Each borough's waits for one complaint, and whether they differ by more than chance
+    (the log-rank test). Requests with no borough are left out."""
+    rows = db.execute(
+        """SELECT borough, days, ended FROM requests
+           WHERE flag <> 'closed before opened' AND upper(kind) = upper(?)
+             AND borough <> 'Unspecified'""",
+        [complaint],
+    ).fetchall()
+    if not rows:
+        print(f"wizara: no requests match {complaint!r}", file=sys.stderr)
+        return 1
+    where = np.array([r[0] for r in rows], dtype=object)
+    days = np.array([r[1] for r in rows], float)
+    ended = np.array([r[2] for r in rows], bool)
+    by = {}
+    for b in sorted(set(where)):
+        m = where == b
+        by[b] = summary([(d, e) for d, e in zip(days[m], ended[m], strict=True)])
+    test = sv.logrank(days, ended, where) if len(by) > 1 else None
+    print(
+        json.dumps({"complaint": complaint, "boroughs": by, "log_rank": test}, indent=2), file=out
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None, out=sys.stdout) -> int:
     parser = argparse.ArgumentParser(prog="wizara", description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"), help="folder of the file")
@@ -46,6 +72,8 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
     wait = commands.add_parser("wait", help="the waits for one kind of complaint")
     wait.add_argument("complaint", help='as in the data, such as "HEATING"')
     wait.add_argument("--borough", help='such as "QUEENS"')
+    across = commands.add_parser("boroughs", help="one complaint's waits in every borough")
+    across.add_argument("complaint", help='as in the data, such as "Noise"')
     args = parser.parse_args(argv)
     try:
         if args.action == "fetch":
@@ -74,6 +102,8 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
                     file=out,
                 )
             return 0
+        if args.action == "boroughs":
+            return boroughs(db, args.complaint, out)
         where, params = "upper(kind) = upper(?)", [args.complaint]
         if args.borough:
             where += " AND upper(borough) = upper(?)"
