@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Wizara honest waiting times</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -22,10 +22,14 @@
 
   <div class="board">
     <header class="top glass" id="overview">
-      <div>
+      <div class="title">
         <h1>Wizara <span lang="ar">وزارة</span></h1>
         <p>How long New York's city services took to close 311 requests in October 2013, counting the requests that were still open, and what a new request should expect.</p>
       </div>
+      <figure class="shot">
+        <img src="photos/lamp.webp" alt="An old cast-iron lamp post against a clear blue sky beside a brick building in Manhattan" width="896" height="512">
+        <figcaption>15th Street and 9th Avenue, Manhattan. Tdorante10, CC BY-SA 4.0</figcaption>
+      </figure>
     </header>
 
     <section class="figures" aria-label="Key figures">
@@ -96,6 +100,7 @@
     </section>
   </div>
 </main>
+<footer class="credit">Data: New York City 311 Service Requests, NYC Open Data, October 2013. Photograph: a lamp post at 15th Street and 9th Avenue by Tdorante10, CC BY-SA 4.0, Wikimedia Commons. Type: Public Sans, SIL Open Font License. Built by <a href="https://github.com/Mustafa-elsherif">Mustafa ElSherif</a>.</footer>
 <script src="app.js"></script>
 </body>
 </html>
