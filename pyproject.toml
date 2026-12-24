@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "wizara-services"
-version = "0.1.0"
+version = "0.2.0"
 description = "Honest waiting times for city service requests, counting the ones still open"
 readme = "README.md"
 requires-python = ">=3.11"
