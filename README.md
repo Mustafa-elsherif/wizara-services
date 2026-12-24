@@ -8,7 +8,13 @@ Honest waiting times for city service requests. Wizara measures how long New Yor
 
 One month of New York City 311: 111,069 requests to 26 agencies about 165 kinds of problem, from broken street lights to no heat. Half of them were still open when the file was taken. Kaplan-Meier, the log-rank test and the Brier score are written out in NumPy, and a discrete-time hazard model made of gradient-boosted trees is tested on a week it never saw.
 
-![A heating complaint in the Bronx: chance still open by day, counting open requests, against the closed ones only](docs/screen.png)
+[**Open the dashboard**](https://mustafa-elsherif.github.io/wizara-services/) · [Evaluation](docs/evaluation.md) · [Model card](docs/model_card.md)
+
+![The dashboard over a Manhattan street: a heating complaint in the Bronx, the chance it is still open by day, counting open requests, against the closed ones only](docs/images/dashboard.webp)
+
+*Wizara* (وزارة) is Arabic for a ministry. The dashboard is glass over the city it measures: a cast-iron street lamp at 15th Street and 9th Avenue in Manhattan, the kind of thing a 311 call is about, sharp in the header and a blur of brick and sky behind every panel. It is set in Public Sans, the typeface of the U.S. Web Design System.
+
+<p align="center"><img src="docs/images/phone.webp" width="300" alt="The dashboard on a phone"></p>
 
 ## What it found
 
@@ -71,4 +77,4 @@ See [data](docs/DATA.md), [evaluation](docs/evaluation.md), [architecture](docs/
 
 ## Credits
 
-Data: New York City 311 Service Requests, NYC Open Data, October 2013 extract via Julia Evans's [pandas cookbook](https://github.com/jvns/pandas-cookbook). Methods: Kaplan and Meier (1958), Greenwood (1926), Mantel (1966), Harrell et al. (1982), Graf et al. (1999). Code: MIT, Mustafa ElSherif.
+Data: New York City 311 Service Requests, NYC Open Data, October 2013 extract via Julia Evans's [pandas cookbook](https://github.com/jvns/pandas-cookbook). Methods: Kaplan and Meier (1958), Greenwood (1926), Mantel (1966), Harrell et al. (1982), Graf et al. (1999). Photograph: a lamp post at 15th Street and 9th Avenue, Manhattan, by Tdorante10, CC BY-SA 4.0. Typeface: Public Sans, SIL Open Font License. See [CREDITS.md](CREDITS.md). Code: MIT, Mustafa ElSherif.
