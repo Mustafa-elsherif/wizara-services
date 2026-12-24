@@ -63,7 +63,7 @@ if __name__ == "__main__":
                 tab = browser.new_page(
                     viewport={"width": width, "height": height}, device_scale_factor=1.25
                 )
-                shot = os.getenv("CAPTURE") and width > 1000 and "/tmp/wizara-services-screen.png"
+                shot = width > 1000 and os.getenv("CAPTURE")  # a path for a desk screenshot
                 exercise(tab, http.server_port, width, shot)
                 print("passed", width)
                 tab.close()
