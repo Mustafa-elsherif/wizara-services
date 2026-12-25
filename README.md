@@ -18,6 +18,8 @@ One month of New York City 311: 111,069 requests to 26 agencies about 165 kinds 
 
 ## What it found
 
+![How well are requests ranked by how long they wait?. C-index at three days on an unseen week. 0.5 is chance.](docs/diagrams/results.webp)
+
 - **The usual way of measuring this is six times too fast.** The median wait of closed requests is 0.62 days. Counting the requests still open, it is 4.0 days. The gap is widest where service is slowest: for housing, the closed ones took a median of 2 days while most housing requests were never closed in the file.
 - **The record itself is faulty, and the faults are reported, not hidden.** 2,047 requests closed before they were opened, 40,517 carry a date without a time, and the file loses closures of older housing requests: 13% of those made the week of 7 October are closed against 36% of those made the week of 21 October.
 - **Knowing the complaint type is most of the forecast.** Trees ranking requests by their chance of being open after 3 days reach a C-index of 0.839 [0.837–0.841], against 0.818 for one curve per complaint type and 0.759 per agency. They also over-forecast: 50% open after a week against 42% observed.
@@ -55,6 +57,8 @@ docker build -t wizara . && docker run --rm --network none wizara wait "Street L
 To repeat the evaluation: `pip install -e ".[dev]"`, `python scripts/evaluate.py` (about a minute), `python scripts/export.py`, `python scripts/plot_results.py`, `pytest`.
 
 ## How it works
+
+![How it works. 111,069 requests: One month of New York’s 311. Still open?: Half were. They count, up to the moment of the file. Kaplan–Meier: The share still waiting after each day. Hazard trees: For a new request, day by day. Like with like: Boroughs compared on the same mix of complaints.](docs/diagrams/how-it-works.webp)
 
 | Step | File |
 |---|---|
